@@ -1,95 +1,104 @@
 # ⚔️ Chronicles of Eldoria (LLM D&D)
 
-Un gioco di ruolo (RPG) in stile **Dungeons & Dragons** guidato da un LLM locale (**Gemma 3** tramite **Ollama**) e interfacciato con **Streamlit**.
+A **Dungeons & Dragons-inspired RPG** powered by a local **LLM (Gemma 3 through Ollama)** and integrated with **Streamlit**.
 
-Il Dungeon Master (DM) generativo narra la storia, gestisce le scelte del giocatore, mantiene la memoria del mondo e genera illustrazioni in stile ASCII Art.
-
----
-
-## 🌟 Caratteristiche
-
-- 🧙 **Creazione del Personaggio**: Scegli nome e classe (Guerriero, Mago, Ranger, Ladro, Paladino) con statistiche personalizzate.
-- 🎲 **Sistema D20**: Tiri di dado integrati per azioni e combattimenti.
-- 📜 **Memoria del Mondo (RAG/Extract)**: Salva automaticamente NPC incontrati, quest e luoghi rilevanti in un archivio locale.
-- 🎨 **Interfaccia Grafica Curata**: Layout personalizzato in stile pergamena con musica d'ambiente e sfondo dinamico.
-- 🌍 **Condivisione Online**: Integrazione con `pyngrok` per condividere la sessione di gioco via tunnel HTTP.
+The generative Dungeon Master (DM) narrates the story, manages player choices, maintains world memory, and generates ASCII Art-style illustrations.
 
 ---
 
-## 📋 Prerequisiti
+## 🌟 Features
 
-1. **Python 3.9+** installato sul sistema.
-2. **Ollama** installato e in esecuzione.
-3. Modello **Gemma 3 (4B)** scaricato tramite Ollama.
-
- Scarica il modello con il seguente comando:
- ```bash
- ollama run gemma3:4b
- ```
+* 🧙 **Character Creation**: Choose your name and class (Warrior, Mage, Ranger, Rogue, Paladin) with customized statistics.
+* 🎲 **D20 System**: Integrated dice rolls for actions and combat encounters.
+* 📜 **World Memory (RAG/Extract)**: Automatically stores encountered NPCs, quests, and relevant locations in a local archive.
+* 🎨 **Custom Graphical Interface**: Immersive parchment-style layout with background music and dynamic visuals.
+* 🌍 **Online Sharing**: Integration with `pyngrok` to share the game session through an HTTP tunnel.
 
 ---
 
-## 🚀 Installazione e Avvio
+## 📋 Requirements
 
-### 1. Clona il repository
+1. **Python 3.9+** installed on your system.
+2. **Ollama** installed and running.
+3. **Gemma 3 (4B)** model downloaded through Ollama.
+
+Download the model using:
+
 ```bash
-git clone https://github.com/tuo-username/LLM_DnD.git
-cd LLM_DnD
+ollama run gemma3:4b
 ```
 
-### 2. Installa le dipendenze
-È consigliato utilizzare un ambiente virtuale (`venv`):
+---
+
+## 🚀 Installation & Usage
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/gemma3-rpg-game.git
+cd gemma3-rpg-game
+```
+
+### 2. Install dependencies
+
+It is recommended to use a virtual environment (`venv`):
+
 ```bash
 python -m venv venv
-# Su Windows:
+
+# Windows:
 venv\Scripts\activate
-# Su Linux/macOS:
+
+# Linux/macOS:
 source venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
-### 3. Avvia il gioco
-Puoi avviare l'interfaccia web Streamlit eseguendo:
+### 3. Launch the game
+
+Start the Streamlit web interface:
+
 ```bash
 streamlit run Code/app.py
 ```
 
-In alternativa, se vuoi giocare in modalità CLI / Terminale:
+Alternatively, you can play through the CLI / Terminal version:
+
 ```bash
 python Code/main.py
 ```
 
 ---
 
-## 📂 Struttura del Progetto
+## 📂 Project Structure
 
 ```
-LLM_D&D/
-├── assets/                  # Immagini di sfondo e colonne sonore
+gemma3-rpg-game/
+├── assets/                  # Background images and soundtrack
 │   ├── forest.png
 │   └── OST.mp3
-├── Code/                    # Codice sorgente Python
-│   ├── app.py               # Interfaccia Web Streamlit
-│   ├── game.py              # Logica principale del motore di gioco
-│   ├── gemma.py             # Integrazione con Ollama (Gemma 3)
-│   ├── memory.py            # Gestione della memoria di gioco (CSV)
-│   ├── memory_extractor.py  # Estrazione informazioni via LLM
-│   ├── character.py         # Modello personaggio e classi
-│   ├── combat.py            # Logica di combattimento
-│   ├── dice.py              # Gestione tiri di dadi (D20)
-│   ├── intent.py            # Rilevamento intenzione giocatore
-│   └── main.py              # Versione CLI / Terminale
-├── requirements.txt         # Dipendenze Python del progetto
-├── .gitignore               # Configurazione file da ignorare in Git
-└── README.md                # Documentazione del progetto
+├── Code/                    # Python source code
+│   ├── app.py               # Streamlit web interface
+│   ├── game.py              # Core game engine logic
+│   ├── gemma.py             # Ollama integration (Gemma 3)
+│   ├── memory.py            # Game memory management (CSV storage)
+│   ├── memory_extractor.py  # LLM-based information extraction
+│   ├── character.py         # Character model and classes
+│   ├── combat.py            # Combat system logic
+│   ├── dice.py              # Dice rolling mechanics (D20)
+│   ├── intent.py            # Player intent detection
+│   └── main.py              # CLI / Terminal version
+├── requirements.txt         # Python dependencies
+├── .gitignore               # Git ignored files configuration
+└── README.md                # Project documentation
 ```
 
 ---
 
-## 🛠️ Tecnologie Utilizzate
+## 🛠️ Technologies Used
 
-- **Streamlit**: Web UI reattiva.
-- **Ollama / Gemma 3**: LLM locale per la narrazione.
-- **Pyngrok**: Tunneling per il multiplayer remoto.
-- **Python**: Core logic e data parsing.
+* **Streamlit**: Interactive web UI.
+* **Ollama / Gemma 3**: Local LLM powering the narrative engine.
+* **Pyngrok**: HTTP tunneling for remote session sharing.
+* **Python**: Core logic, game mechanics and data processing.
